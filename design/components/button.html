@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Akademi Keperawatan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-section-sm">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Button</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Komponen tombol interaktif untuk tindakan utama portal seperti masuk portal, melihat jadwal pelatihan, dan pendaftaran mahasiswa baru.
+    </p>
+  </header>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">primary &amp; secondary</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Gunakan primary untuk CTA utama dan secondary untuk tindakan pendamping atau tautan sekunder.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Primary</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg">Masuk Portal</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary border border-outline-variant font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg">Info Pendaftaran</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg">Kuota Penuh</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">icon</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Tombol ikon ringkas untuk menu navigasi mobile atau kontrol ringkas dengan aria-label wajib.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Buka menu navigasi"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">with-icon</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Tombol dengan ikon penjelas untuk mempercepat pemindaian aksi pada hero dan kartu.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-lg">Jadwal Pelatihan</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

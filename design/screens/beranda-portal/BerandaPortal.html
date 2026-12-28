@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Portal — Akademi Keperawatan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Header Navigasi -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo Kampus -->
+        <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v16M4 12h16" />
+              <circle cx="12" cy="12" r="9" stroke-opacity="0.35" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Akademi Keperawatan</span>
+            <span class="font-label text-label-sm text-primary tracking-wider uppercase" data-design-text-token="label-sm">Nusantara</span>
+          </div>
+        </a>
+
+        <!-- Menu Utama Desktop (Rata Tepi Kanan bersama Tombol Portal) -->
+        <div class="hidden lg:flex items-center justify-end gap-gutter-xl">
+          <nav aria-label="Navigasi Utama" class="flex items-center gap-gutter-lg">
+            <a href="#beranda" class="font-label text-label-lg text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Beranda</a>
+            <a href="#sambutan" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Profil</a>
+            <a href="#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Program Studi</a>
+            <a href="#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Fasilitas</a>
+            <a href="#jadwal-pelatihan" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Pelatihan</a>
+            <a href="#berita" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Berita</a>
+          </nav>
+
+          <!-- Tombol Masuk Portal -->
+          <a
+            href="#portal-akademik"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk Portal</span>
+          </a>
+        </div>
+
+        <!-- Kontrol Mobile (360px) -->
+        <div class="flex lg:hidden items-center gap-gutter-sm">
+          <a
+            href="#portal-akademik"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change hover:bg-on-primary-container"
+          >
+            <span data-design-text-token="label-sm">Portal</span>
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+            aria-label="Buka menu navigasi"
+            class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Navigasi Mobile -->
+      <nav
+        id="mobile-nav-panel"
+        aria-label="Navigasi Mobile"
+        hidden
+        class="lg:hidden bg-surface-container-low border-t border-outline-variant px-gutter-md py-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#beranda" class="font-label text-label-lg text-primary py-gutter-xs">Beranda</a>
+          <a href="#sambutan" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Profil &amp; Visi Misi</a>
+          <a href="#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Program Studi</a>
+          <a href="#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Fasilitas Lab</a>
+          <a href="#jadwal-pelatihan" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Jadwal Pelatihan</a>
+          <a href="#berita" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Berita &amp; Pengumuman</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section id="beranda" class="bg-surface py-section-sm lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Kolom Konten Hero -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Terakreditasi Unggul LAM-PTKes</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h1
+                data-component-id="typography-display"
+                data-component-type="typography"
+                data-component-variant="display"
+                data-design-text-token="display-lg"
+                class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
+              >
+                Mencetak Perawat Profesional, Kompeten, dan Berempati
+              </h1>
+              <p
+                data-component-id="typography-body"
+                data-component-type="typography"
+                data-component-variant="body"
+                data-design-text-token="body-lg"
+                class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty"
+              >
+                Portal resmi Akademi Keperawatan Nusantara menyediakan layanan informasi akademik, pendaftaran mahasiswa baru, serta jadwal pelatihan dan sertifikasi kompetensi tenaga kesehatan.
+              </p>
+            </div>
+
+            <!-- CTA Jadwal Pelatihan & Info Pendaftaran -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+              <a
+                href="#jadwal-pelatihan"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-lg">Jadwal Pelatihan &amp; Sertifikasi</span>
+              </a>
+
+              <a
+                href="#program-studi"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary border border-outline-variant font-label text-label-lg px-gutter-lg py-gutter-md rounded transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                <span data-design-text-token="label-lg">Informasi Pendaftaran</span>
+              </a>
+            </div>
+
+            <!-- Ringkasan Statistik Kampus -->
+            <div class="pt-gutter-md border-t border-outline-variant grid grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">98,4%</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kelulusan Uji Kompetensi</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">42+</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Rumah Sakit Mitra</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">12</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Laboratorium Simulasi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Visual Hero -->
+          <div class="lg:col-span-6">
+            <div class="bg-surface-container-low p-gutter-sm rounded-lg border border-outline-variant">
+              <img
+                src="../../images/hero_nursing_campus.jpg"
+                alt="Mahasiswa Akademi Keperawatan Nusantara berlatih praktik klinis bersama instruktur di ruang simulasi modern"
+                class="w-full aspect-video object-cover rounded-md"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sambutan Direktur & Ringkasan Visi Misi -->
+      <section id="sambutan" class="bg-surface-container-low py-section-sm lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- Sambutan Direktur -->
+          <article class="lg:col-span-7 bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">format_quote</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sambutan Direktur</h2>
+              </div>
+
+              <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                "Selamat datang di portal resmi Akademi Keperawatan Nusantara. Di tengah dinamika layanan kesehatan modern, kami berkomitmen menyelenggarakan pendidikan keperawatan yang memadukan ketajaman ilmu klinis, keterampilan teknologi medis, serta kepekaan etika kemanusiaan."
+              </p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Melalui kemitraan strategis dengan rumah sakit rujukan nasional dan pusat pelatihan tersertifikasi, setiap lulusan dibekali kesiapan kerja serta karakter pelayanan yang prima.
+              </p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-md">
+              <img
+                src="../../images/director_portrait.jpg"
+                alt="Dr. Ns. Ratna Kusumawati, M.Kep., Direktur Akademi Keperawatan Nusantara"
+                class="w-16 h-16 rounded-full object-cover object-top border border-outline-variant shrink-0"
+              >
+              <div class="flex flex-col">
+                <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Dr. Ns. Ratna Kusumawati, M.Kep.</span>
+                <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Direktur Akademi Keperawatan Nusantara</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ringkasan Visi & Misi -->
+          <aside class="lg:col-span-5 bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">visibility</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Visi &amp; Misi</h2>
+              </div>
+              <div class="bg-secondary-container border border-outline-variant p-gutter-md rounded">
+                <span class="font-label text-label-sm text-on-secondary-container uppercase tracking-wide" data-design-text-token="label-sm">Visi Institusi</span>
+                <p class="font-body text-body-md text-on-secondary-container mt-gutter-xs text-pretty" data-design-text-token="body-md">
+                  Menjadi akademi keperawatan unggulan bertaraf nasional yang menghasilkan tenaga perawat profesional, berintegritas, dan adaptif terhadap inovasi kesehatan.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface uppercase tracking-wide" data-design-text-token="label-sm">Misi Utama</span>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Menyelenggarakan kurikulum vokasi dan profesi keperawatan berbasis bukti klinis.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mengembangkan riset terapan dan pengabdian masyarakat di bidang keperawatan keluarga.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Menyediakan pelatihan dan sertifikasi kompetensi berkelanjutan bagi tenaga medis.</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4. Program Studi & Fasilitas Laboratorium Keperawatan -->
+      <section id="program-studi" class="bg-surface py-section-sm lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-section-sm">
+          <!-- Tajuk Program Studi -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Program Studi Terakreditasi</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Pilihan jenjang pendidikan keperawatan terstruktur dengan standar kompetensi nasional dan bimbingan praktik rumah sakit.
+              </p>
+            </div>
+            <a href="#portal-akademik" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Panduan Pendaftaran PMB</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Grid 3 Program Studi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Prodi 1 -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden flex flex-col justify-between h-full"
+            >
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Jenjang Diploma III</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                    <span>Akreditasi Unggul</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">D-III Keperawatan</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Menyiapkan Ahli Madya Keperawatan dengan penguasaan tindakan asuhan keperawatan dasar, medikal bedah, dan kegawatdaruratan.
+                  </p>
+                </header>
+              </div>
+              <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between text-on-surface">
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">6 Semester • 110 SKS</span>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">LAM-PTKes</span>
+              </div>
+            </article>
+
+            <!-- Prodi 2 -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden flex flex-col justify-between h-full"
+            >
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Jenjang Sarjana Terapan</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                    <span>Akreditasi Baik Sekali</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">D-IV Keperawatan</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Pendidikan sarjana vokasi yang menekankan manajemen ruang rawat, keperawatan kritis, dan riset terapan pelayanan kesehatan.
+                  </p>
+                </header>
+              </div>
+              <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between text-on-surface">
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">8 Semester • 146 SKS</span>
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">LAM-PTKes</span>
+              </div>
+            </article>
+
+            <!-- Prodi 3 -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden flex flex-col justify-between h-full"
+            >
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Jenjang Profesi Ners</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                    <span>Akreditasi Unggul</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pendidikan Profesi Ners</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Tahap praktik profesi intensif di rumah sakit rujukan dan puskesmas untuk meraih gelar Ners (Ns.) siap praktik klinis.
+                  </p>
+                </header>
+              </div>
+              <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between text-on-surface">
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2 Semester • 36 SKS</span>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">LAM-PTKes</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Fasilitas Laboratorium Keperawatan -->
+          <div id="fasilitas" class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
+            <div class="lg:col-span-6 min-w-0">
+              <img
+                src="../../images/lab_simulation.jpg"
+                alt="Laboratorium simulasi keperawatan modern dengan manekin medis dan monitor tanda vital"
+                class="w-full aspect-video object-cover rounded-md border border-outline-variant"
+              >
+            </div>
+            <div class="lg:col-span-6 min-w-0 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Fasilitas Laboratorium Keperawatan</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Dilengkapi ruang simulasi klinis berstandar rumah sakit untuk melatih ketepatan prosedur sebelum mahasiswa terjun ke praktik lapangan.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <div class="bg-surface border border-outline-variant shadow-sm rounded p-gutter-md flex items-start gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">monitor_heart</span>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Laboratorium ICU &amp; IGD</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Monitor pasien &amp; manekin resusitasi interaktif.</span>
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-outline-variant shadow-sm rounded p-gutter-md flex items-start gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">child_care</span>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Laboratorium Maternitas</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Inkubator neonatal dan simulator persalinan.</span>
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-outline-variant shadow-sm rounded p-gutter-md flex items-start gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">biotech</span>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Laboratorium Anatomi</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Meja visualisasi anatomi 3D dan preparat klinis.</span>
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-outline-variant shadow-sm rounded p-gutter-md flex items-start gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">assignment_turned_in</span>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pusat OSCE Terpadu</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">10 bilik ujian kompetensi klinis terstandar.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Jadwal Pelatihan & Sertifikasi -->
+      <section id="jadwal-pelatihan" class="bg-surface-container-low py-section-sm lg:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Jadwal Pelatihan &amp; Sertifikasi</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Program pelatihan kompetensi resmi bagi mahasiswa keperawatan dan tenaga kesehatan praktisi beserta status ketersediaan kuota.
+              </p>
+            </div>
+
+            <!-- Filter Status Pelatihan -->
+            <div class="flex flex-wrap items-center gap-gutter-xs bg-surface border border-outline-variant p-gutter-xs rounded" role="tablist" aria-label="Filter status pelatihan">
+              <button type="button" data-filter="semua" class="filter-tab bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Semua</button>
+              <button type="button" data-filter="buka" class="filter-tab text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Buka</button>
+              <button type="button" data-filter="tutup" class="filter-tab text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Tutup</button>
+              <button type="button" data-filter="selesai" class="filter-tab text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Selesai</button>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Jadwal Pelatihan -->
+          <div id="training-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Item 1: Buka -->
+            <article
+              data-status="buka"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="training-card bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">18 - 22 Januari 2027</span>
+                  <!-- COMPONENT: badge-status-open -->
+                  <span
+                    data-component-id="badge-status-open"
+                    data-component-type="badge"
+                    data-component-variant="success"
+                    role="status"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm"
+                  >
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Buka</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pelatihan Bantuan Hidup Dasar &amp; Trauma (BTCLS)</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Sertifikasi kegawatdaruratan trauma dan kardiovaskular terakreditasi Kemenkes RI dengan praktik simulasi kasus.
+                  </p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Sisa 6 dari 30 kuota</span>
+                </div>
+                <a href="#portal-akademik" class="font-label text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Daftar Pelatihan</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Item 2: Buka -->
+            <article
+              data-status="buka"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="training-card bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">04 - 07 Februari 2027</span>
+                  <span
+                    data-component-id="badge-status-open"
+                    data-component-type="badge"
+                    data-component-variant="success"
+                    role="status"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm"
+                  >
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Buka</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sertifikasi Perawatan Luka Modern (CWCCA)</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Kompetensi manajemen luka kronis, ulkus diabetikum, dan pemilihan balutan berbasis bukti klinis terbaru.
+                  </p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Sisa 6 dari 20 kuota</span>
+                </div>
+                <a href="#portal-akademik" class="font-label text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Daftar Pelatihan</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Item 3: Tutup -->
+            <article
+              data-status="tutup"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="training-card bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">12 - 16 Januari 2027</span>
+                  <!-- COMPONENT: badge-status-closed -->
+                  <span
+                    data-component-id="badge-status-closed"
+                    data-component-type="badge"
+                    data-component-variant="error"
+                    role="status"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm"
+                  >
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+                    <span data-design-text-token="label-sm">Tutup</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pelatihan Keperawatan ICU Dasar &amp; Ventilator</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Pemantauan hemodinamik intensif, interpretasi EKG lanjutan, dan tata laksana pasien dengan ventilator mekanik.
+                  </p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-error">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Sisa 0 dari 30 kuota</span>
+                </div>
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Kuota Terpenuhi</span>
+              </footer>
+            </article>
+
+            <!-- Item 4: Selesai -->
+            <article
+              data-status="selesai"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="training-card bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">08 - 10 Desember 2026</span>
+                  <!-- COMPONENT: badge-status-done -->
+                  <span
+                    data-component-id="badge-status-done"
+                    data-component-type="badge"
+                    data-component-variant="status"
+                    role="status"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-sm"
+                  >
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">task_alt</span>
+                    <span data-design-text-token="label-sm">Selesai</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Lokakarya Keselamatan Pasien &amp; PPI Rumah Sakit</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Penerapan pencegahan dan pengendalian infeksi serta sasaran keselamatan pasien di unit rawat inap.
+                  </p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">25 dari 25 peserta selesai</span>
+                </div>
+                <a href="#berita" class="font-label text-label-lg text-secondary hover:text-on-secondary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Arsip Sertifikat</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Berita Terbaru & Pengumuman Resmi -->
+      <section id="berita" class="bg-surface py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Berita &amp; Pengumuman Resmi</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Kabar kegiatan akademik terbaru, pengabdian masyarakat, serta edaran resmi bagi mahasiswa dan calon pendaftar.
+              </p>
+            </div>
+            <a href="#berita" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Lihat Semua Arsip</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg lg:gap-gutter-xl items-stretch">
+            <!-- Kartu 1: Berita -->
+            <a
+              href="../daftar-detail-berita/DaftarDetailBerita.html"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="min-w-0 bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <img
+                src="../../images/news_capping_day.jpg"
+                alt="Upacara Capping Day mahasiswa Akademi Keperawatan Nusantara"
+                class="w-full aspect-video object-cover border-b border-outline-variant"
+              >
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Berita Kampus</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">18 Des 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pelantikan &amp; Capping Day 142 Mahasiswa Angkatan XXIV</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Mahasiswa tingkat pertama resmi mengucapkan janji profesi sebelum memasuki tahap praktik klinik di rumah sakit mitra.
+                  </p>
+                </div>
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Baca selengkapnya →</span>
+              </div>
+            </a>
+
+            <!-- Kartu 2: Berita -->
+            <a
+              href="#berita"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <img
+                src="../../images/news_community_health.jpg"
+                alt="Kegiatan bakti sosial pemeriksaan kesehatan oleh mahasiswa keperawatan"
+                class="w-full aspect-video object-cover border-b border-outline-variant"
+              >
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Pengabdian</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">11 Des 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pemeriksaan Kesehatan &amp; Edukasi Hipertensi di Wilayah Binaan</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Dosen dan himpunan mahasiswa melayani lebih dari 280 warga dalam skrining tekanan darah dan konseling gizi keluarga.
+                  </p>
+                </div>
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Baca selengkapnya →</span>
+              </div>
+            </a>
+
+            <!-- Kartu 3: Pengumuman Resmi -->
+            <a
+              href="#berita"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <div class="w-full aspect-video bg-secondary-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg text-center">
+                <span class="material-symbols-outlined text-display-lg text-secondary" aria-hidden="true">campaign</span>
+                <span class="font-label text-label-sm text-on-secondary-container uppercase tracking-wider" data-design-text-token="label-sm">Edaran Akademik Resmi</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Pengumuman</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">05 Des 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Jadwal PMB Gelombang I Tahun Akademik 2027/2028</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Pendaftaran jalur prestasi dan reguler dibuka mulai 02 Januari 2027 dengan beasiswa penuh bagi peringkat terbaik.
+                  </p>
+                </div>
+                <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Unduh jadwal resmi →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Footer Informatif -->
+    <footer id="portal-akademik" class="bg-on-surface text-surface pt-section-sm pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <!-- Identitas & Alamat Kampus -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary shrink-0" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </div>
+              <span class="font-headline text-title-lg text-surface" data-design-text-token="title-lg">Akademi Keperawatan Nusantara</span>
+            </div>
+            <p class="font-body text-body-md text-surface-container-high max-w-prose" data-design-text-token="body-md">
+              Institusi pendidikan tinggi keperawatan yang berdedikasi mencetak tenaga kesehatan profesional, beretika, dan siap melayani masyarakat.
+            </p>
+            <div class="flex items-start gap-gutter-sm text-surface-container-high">
+              <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Jl. Kesehatan Raya No. 88, Kec. Kemayoran, Jakarta Pusat 10610</span>
+            </div>
+          </div>
+
+          <!-- Tautan Cepat -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-surface" data-design-text-token="title-md">Tautan Cepat</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#program-studi" class="font-body text-body-md text-surface-container-high hover:text-surface transition-colors duration-state-change">Program Studi</a></li>
+              <li><a href="#fasilitas" class="font-body text-body-md text-surface-container-high hover:text-surface transition-colors duration-state-change">Laboratorium Keperawatan</a></li>
+              <li><a href="#jadwal-pelatihan" class="font-body text-body-md text-surface-container-high hover:text-surface transition-colors duration-state-change">Jadwal Pelatihan &amp; Sertifikasi</a></li>
+              <li><a href="#berita" class="font-body text-body-md text-surface-container-high hover:text-surface transition-colors duration-state-change">Berita &amp; Pengumuman</a></li>
+              <li><a href="#beranda" class="font-body text-body-md text-surface-container-high hover:text-surface transition-colors duration-state-change">Portal Akademik SIAKAD</a></li>
+            </ul>
+          </div>
+
+          <!-- Kontak Resmi -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-surface" data-design-text-token="title-md">Kontak &amp; Layanan Admisi</h3>
+            <ul class="flex flex-col gap-gutter-sm text-surface-container-high">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">call</span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">(021) 4289-7710</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">mail</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">admisi@akpernusantara.ac.id</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">schedule</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">Senin - Jumat, 08.00 - 16.00 WIB</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-on-surface-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-surface-container-high">
+          <span class="font-body text-body-md" data-design-text-token="body-md">© 2026 Akademi Keperawatan Nusantara. Seluruh hak cipta dilindungi.</span>
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Terakreditasi Unggul LAM-PTKes</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Toggle menu navigasi mobile
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var menuPanel = document.getElementById('mobile-nav-panel');
+      if (menuBtn && menuPanel) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = menuPanel.hasAttribute('hidden');
+          if (isHidden) {
+            menuPanel.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            menuPanel.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Filter jadwal pelatihan berdasarkan status
+      var tabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('.training-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var selected = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          cards.forEach(function (card) {
+            var status = card.getAttribute('data-status');
+            if (selected === 'semua' || status === selected) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

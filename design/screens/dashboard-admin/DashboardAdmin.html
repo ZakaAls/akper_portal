@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Akademi Keperawatan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Navigasi Admin (Desktop) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-surface border-r border-outline-variant shrink-0">
+      <div class="h-20 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16M4 12h16" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight">Panel Admin</span>
+          <span class="font-label text-label-sm text-primary">Akper Nusantara</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Dashboard Admin" class="flex-1 p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Kelompok Konten & Akademik -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Konten &amp; Akademik</span>
+          <button type="button" data-panel="berita" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+            <span>Berita</span>
+          </button>
+          <button type="button" data-panel="pengumuman" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </button>
+          <button type="button" data-panel="program_studi" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </button>
+          <button type="button" data-panel="fasilitas" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+            <span>Fasilitas</span>
+          </button>
+          <button type="button" data-panel="pelatihan" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+            <span>Pelatihan</span>
+          </button>
+        </div>
+
+        <!-- Kelompok Khusus Admin -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+          <span class="px-gutter-sm font-label text-label-sm text-secondary uppercase tracking-wider">Khusus Admin</span>
+          <button type="button" data-panel="pengguna" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>Pengguna</span>
+          </button>
+          <button type="button" data-panel="pengaturan_situs" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Pengaturan Situs</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../beranda-portal/BerandaPortal.html" class="flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span>Lihat Portal Publik</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Area Utama Dashboard -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-20 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button
+            id="admin-mobile-toggle"
+            type="button"
+            aria-label="Buka menu admin"
+            aria-expanded="false"
+            aria-controls="admin-mobile-drawer"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 id="admin-page-title" class="font-headline text-title-lg lg:text-headline-md text-on-surface truncate">Manajemen Berita</h1>
+            <span class="font-label text-label-sm text-on-surface-variant">Portal Akademi Keperawatan Nusantara</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified_user</span>
+            <span>Administrator</span>
+          </span>
+          <a href="../beranda-portal/BerandaPortal.html" class="lg:hidden font-label text-label-sm text-primary">Portal</a>
+        </div>
+      </header>
+
+      <!-- Drawer Menu Mobile (360px) -->
+      <nav id="admin-mobile-drawer" hidden aria-label="Menu Admin Mobile" class="lg:hidden bg-surface border-b border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <button type="button" data-panel="berita" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg text-left">Berita</button>
+        <button type="button" data-panel="pengumuman" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg text-left">Pengumuman</button>
+        <button type="button" data-panel="program_studi" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg text-left">Program Studi</button>
+        <button type="button" data-panel="fasilitas" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg text-left">Fasilitas</button>
+        <button type="button" data-panel="pelatihan" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg text-left">Pelatihan</button>
+        <button type="button" data-panel="pengguna" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-secondary font-label text-label-lg text-left">Pengguna (Admin)</button>
+        <button type="button" data-panel="pengaturan_situs" class="admin-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-secondary font-label text-label-lg text-left">Pengaturan Situs</button>
+      </nav>
+
+      <!-- Konten Dashboard -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Ringkasan Metrik -->
+        <section aria-label="Ringkasan Data Portal" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Berita Terbit</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">24</span>
+          </div>
+          <div class="bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Pengumuman Aktif</span>
+            <span class="font-headline text-headline-md text-secondary tabular-nums">6</span>
+          </div>
+          <div class="bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Pelatihan Buka</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums">2</span>
+          </div>
+          <div class="bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Pengguna Terdaftar</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">12</span>
+          </div>
+        </section>
+
+        <!-- Panel 1: Berita (Default) -->
+        <section id="panel-berita" class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">Daftar Artikel Berita</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Kelola artikel berita kampus dan dokumentasi pengabdian masyarakat.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Tambah Berita</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-lg">Judul Artikel</th>
+                  <th class="py-gutter-sm px-gutter-md">Kategori</th>
+                  <th class="py-gutter-sm px-gutter-md">Tanggal Terbit</th>
+                  <th class="py-gutter-sm px-gutter-md">Status</th>
+                  <th class="py-gutter-sm px-gutter-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pelantikan &amp; Capping Day 142 Mahasiswa Angkatan XXIV</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Berita Kampus</td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-on-surface-variant">18 Des 2026</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pemeriksaan Kesehatan &amp; Edukasi Hipertensi di Wilayah Binaan</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Pengabdian</td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-on-surface-variant">11 Des 2026</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 2: Pengumuman -->
+        <section id="panel-pengumuman" hidden class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">Manajemen Pengumuman Resmi</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Kelola edaran akademik, jadwal PMB, dan informasi ujian kompetensi.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Tambah Pengumuman</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-lg">Judul Pengumuman</th>
+                  <th class="py-gutter-sm px-gutter-md">Unit Penerbit</th>
+                  <th class="py-gutter-sm px-gutter-md">Tanggal</th>
+                  <th class="py-gutter-sm px-gutter-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Jadwal PMB Gelombang I Tahun Akademik 2027/2028</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Panitia PMB</td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-on-surface-variant">05 Des 2026</td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pembekalan Uji Kompetensi Nasional Periode Awal 2027</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Bagian Akademik</td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-on-surface-variant">28 Nov 2026</td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 3: Program Studi -->
+        <section id="panel-program_studi" hidden class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">Data Program Studi</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Perbarui jenjang pendidikan, jumlah SKS, dan status akreditasi LAM-PTKes.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Tambah Program Studi</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-lg">Nama Program Studi</th>
+                  <th class="py-gutter-sm px-gutter-md">Jenjang</th>
+                  <th class="py-gutter-sm px-gutter-md">Akreditasi</th>
+                  <th class="py-gutter-sm px-gutter-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">D-III Keperawatan</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Diploma III</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Unggul</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">D-IV Keperawatan</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Sarjana Terapan</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Baik Sekali</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pendidikan Profesi Ners</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">Profesi Ners</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Unggul</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 4: Fasilitas -->
+        <section id="panel-fasilitas" hidden class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">Fasilitas Laboratorium Keperawatan</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Kelola inventaris ruang simulasi klinis dan kapasitas laboratorium.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Tambah Fasilitas</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-lg">Nama Laboratorium</th>
+                  <th class="py-gutter-sm px-gutter-md">Kapasitas</th>
+                  <th class="py-gutter-sm px-gutter-md">Kondisi</th>
+                  <th class="py-gutter-sm px-gutter-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Laboratorium ICU &amp; IGD</td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-on-surface-variant">24 Mahasiswa</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Siap Pakai</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pusat OSCE Terpadu</td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-on-surface-variant">10 Bilik Ujian</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Siap Pakai</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 5: Pelatihan -->
+        <section id="panel-pelatihan" hidden class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">Jadwal Pelatihan &amp; Sertifikasi</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Atur status pendaftaran (Buka, Tutup, Selesai), instruktur, dan sisa kuota peserta.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Tambah Jadwal</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-lg">Program</th>
+                  <th class="py-gutter-sm px-gutter-md">Status</th>
+                  <th class="py-gutter-sm px-gutter-md">Sisa Kuota</th>
+                  <th class="py-gutter-sm px-gutter-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pelatihan Bantuan Hidup Dasar &amp; Trauma (BTCLS)</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Buka</span></td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-primary">Sisa 6 dari 30</td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Pelatihan Keperawatan ICU Dasar &amp; Ventilator</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm">Tutup</span></td>
+                  <td class="py-gutter-md px-gutter-md font-mono text-mono-sm text-error">Sisa 0 dari 30</td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Sunting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 6: Pengguna (Khusus Admin) -->
+        <section id="panel-pengguna" hidden class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">Manajemen Pengguna &amp; Hak Akses</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Menu khusus administrator untuk mengelola akun editor humas, operator PMB, dan koordinator pelatihan.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span>Tambah Pengguna</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-lg">Nama Lengkap</th>
+                  <th class="py-gutter-sm px-gutter-md">Surel Resmi</th>
+                  <th class="py-gutter-sm px-gutter-md">Peran</th>
+                  <th class="py-gutter-sm px-gutter-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Dr. Ns. Ratna Kusumawati, M.Kep.</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">direktur@akpernusantara.ac.id</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Super Admin</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Atur Akses</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md px-gutter-lg text-on-surface font-semibold">Rizky Pratama, S.Kom.</td>
+                  <td class="py-gutter-md px-gutter-md text-on-surface-variant">humas@akpernusantara.ac.id</td>
+                  <td class="py-gutter-md px-gutter-md"><span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Editor Konten</span></td>
+                  <td class="py-gutter-md px-gutter-lg text-right font-label text-label-sm text-primary">Atur Akses</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 7: Pengaturan Situs (Khusus Admin) -->
+        <section id="panel-pengaturan_situs" hidden class="admin-panel bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-title-lg text-on-surface">Pengaturan Situs &amp; Identitas Portal</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Konfigurasi nama institusi, alamat kampus, kontak admisi, dan tahun akademik aktif.</p>
+          </div>
+          <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="site-name" class="font-label text-label-sm text-on-surface">Nama Institusi</label>
+              <input id="site-name" type="text" value="Akademi Keperawatan Nusantara" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="site-email" class="font-label text-label-sm text-on-surface">Surel Layanan Admisi</label>
+              <input id="site-email" type="email" value="admisi@akpernusantara.ac.id" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="site-phone" class="font-label text-label-sm text-on-surface">Nomor Telepon Kampus</label>
+              <input id="site-phone" type="text" value="(021) 4289-7710" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="site-year" class="font-label text-label-sm text-on-surface">Tahun Akademik Aktif</label>
+              <input id="site-year" type="text" value="2026/2027" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-primary">
+            </div>
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="site-address" class="font-label text-label-sm text-on-surface">Alamat Lengkap Kampus</label>
+              <input id="site-address" type="text" value="Jl. Kesehatan Raya No. 88, Kec. Kemayoran, Jakarta Pusat 10610" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="button" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:bg-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                <span>Simpan Pengaturan</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mobileToggle = document.getElementById('admin-mobile-toggle');
+      var mobileDrawer = document.getElementById('admin-mobile-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          var isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var titles = {
+        berita: 'Manajemen Berita',
+        pengumuman: 'Manajemen Pengumuman',
+        program_studi: 'Manajemen Program Studi',
+        fasilitas: 'Manajemen Fasilitas Laboratorium',
+        pelatihan: 'Manajemen Pelatihan & Sertifikasi',
+        pengguna: 'Manajemen Pengguna (Khusus Admin)',
+        pengaturan_situs: 'Pengaturan Situs (Khusus Admin)'
+      };
+
+      var navBtns = document.querySelectorAll('.admin-nav-btn');
+      var panels = document.querySelectorAll('.admin-panel');
+      var pageTitle = document.getElementById('admin-page-title');
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-panel');
+          navBtns.forEach(function (b) {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('text-on-surface-variant');
+          });
+          document.querySelectorAll('.admin-nav-btn[data-panel="' + target + '"]').forEach(function (activeBtn) {
+            activeBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+            activeBtn.classList.remove('text-on-surface-variant');
+          });
+
+          panels.forEach(function (p) {
+            if (p.id === 'panel-' + target) {
+              p.removeAttribute('hidden');
+            } else {
+              p.setAttribute('hidden', '');
+            }
+          });
+
+          if (pageTitle && titles[target]) {
+            pageTitle.textContent = titles[target];
+          }
+          if (mobileDrawer && !mobileDrawer.hasAttribute('hidden')) {
+            mobileDrawer.setAttribute('hidden', '');
+            if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

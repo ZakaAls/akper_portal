@@ -1,0 +1,156 @@
+{
+  "project": {
+    "id": "1322385157433541847",
+    "resourceName": "projects/1322385157433541847",
+    "title": "Akademi Keperawatan Web Portal",
+    "projectType": "DESIGN_V2",
+    "visibility": "PRIVATE",
+    "origin": "WEB",
+    "url": "https://stitch.google.com/projects/1322385157433541847",
+    "createTime": "2026-12-22T03:38:26.575582Z",
+    "updateTime": "2026-12-22T03:51:46.828846Z",
+    "exportedAt": "2026-12-22T05:38:00Z",
+    "dataBoundary": "CONSUMER_3P",
+    "userRole": "OWNER",
+    "accessType": "RESTRICTED"
+  },
+  "canvas": {
+    "canvasId": "default",
+    "nodeCount": 5,
+    "nodes": [
+      {
+        "id": "node_4811106706441856295",
+        "title": "Akademi Keperawatan Nusantara - Design System",
+        "sourceType": "DESIGN_SYSTEM",
+        "sourceUri": "DESIGN.md",
+        "localPath": "design/DESIGN.md",
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 1440,
+        "createTime": "2026-12-22T03:38:43.688690Z",
+        "updateTime": "2026-12-22T03:39:01.184300Z",
+        "etag": "W/\"1797910741184300000\""
+      },
+      {
+        "id": "node_1259280811673596104",
+        "title": "Beranda Portal — Akademi Keperawatan Nusantara",
+        "sourceType": "SCREEN",
+        "deviceType": "DESKTOP",
+        "sourceUri": "screens/beranda-portal/BerandaPortal.html",
+        "localPath": "design/screens/beranda-portal/BerandaPortal.html",
+        "x": 1060,
+        "y": 0,
+        "width": 1366,
+        "height": 3877,
+        "createTime": "2026-12-22T03:39:59.494932Z",
+        "updateTime": "2026-12-22T03:50:26.007702Z",
+        "etag": "W/\"1797911426007702000\""
+      },
+      {
+        "id": "node_14100527594300757167",
+        "title": "Daftar & Detail Berita — Akademi Keperawatan Nusantara",
+        "sourceType": "SCREEN",
+        "deviceType": "DESKTOP",
+        "sourceUri": "screens/daftar-detail-berita/DaftarDetailBerita.html",
+        "localPath": "design/screens/daftar-detail-berita/DaftarDetailBerita.html",
+        "x": 2526,
+        "y": 0,
+        "width": 1366,
+        "height": 1539,
+        "createTime": "2026-12-22T03:50:07.095994Z",
+        "updateTime": "2026-12-22T03:51:50.540330Z",
+        "etag": "W/\"1797911510540330000\""
+      },
+      {
+        "id": "node_7132533162539514233",
+        "title": "Daftar & Detail Pelatihan & Sertifikasi — Akademi Keperawatan Nusantara",
+        "sourceType": "SCREEN",
+        "deviceType": "DESKTOP",
+        "sourceUri": "screens/daftar-detail-pelatihan/DaftarDetailPelatihan.html",
+        "localPath": "design/screens/daftar-detail-pelatihan/DaftarDetailPelatihan.html",
+        "x": 1060,
+        "y": 4080,
+        "width": 1366,
+        "height": 1024,
+        "createTime": "2026-12-22T03:50:07.372109Z",
+        "updateTime": "2026-12-22T03:51:47.471800Z",
+        "etag": "W/\"1797911507471800000\""
+      },
+      {
+        "id": "node_11864281055044448204",
+        "title": "Dashboard Admin — Akademi Keperawatan Nusantara",
+        "sourceType": "SCREEN",
+        "deviceType": "DESKTOP",
+        "sourceUri": "screens/dashboard-admin/DashboardAdmin.html",
+        "localPath": "design/screens/dashboard-admin/DashboardAdmin.html",
+        "x": 2526,
+        "y": 4080,
+        "width": 1366,
+        "height": 1024,
+        "createTime": "2026-12-22T03:50:07.613079Z",
+        "updateTime": "2026-12-22T03:51:47.471800Z",
+        "etag": "W/\"1797911507471800000\""
+      }
+    ]
+  },
+  "files": [
+    { "path": "DESIGN.md", "mimeType": "text/markdown", "sizeBytes": 7166, "etag": "\"4b670f6aedb6e5bfd03106c5c65880ad033b34af744be32f5d29a18d2bfd9166\"" },
+    { "path": "tailwind.config.js", "mimeType": "text/javascript", "sizeBytes": 3540, "etag": "\"b73f14bfb4070e533d735a05d7d6327685b7e4c73965e3b8a0cd2d5a878882d9\"" },
+    { "path": "components/badge.html", "mimeType": "text/html", "sizeBytes": 4089, "etag": "\"9bd671cec3fe0a6f7ac69ccd5ee2f9cbfac9d4b4bc506f248a086bc4b8a34202\"" },
+    { "path": "components/button.html", "mimeType": "text/html", "sizeBytes": 6703, "etag": "\"696a6d524dda27bfe038854bb2a36994328535a5deb4a6c31c8532244c5a0ba1\"" },
+    { "path": "components/card.html", "mimeType": "text/html", "sizeBytes": 6234, "etag": "\"8568d77c117bdeb550a8aa882eb184a41444bf7d65ea0ec5f452d116c58af049\"" },
+    { "path": "components/typography.html", "mimeType": "text/html", "sizeBytes": 4242, "etag": "\"2bbdf89d9884d20e6d30ef873b1479c12387060de6d856cb3978c73ac8491fa7\"" },
+    { "path": "screens/beranda-portal/BerandaPortal.html", "mimeType": "text/html", "sizeBytes": 57185, "etag": "\"0ce149b6c493b0ba947e4b1de98439368448d03cd59cdbc1d0683f199fab8c7e\"" },
+    { "path": "screens/daftar-detail-berita/DaftarDetailBerita.html", "mimeType": "text/html", "sizeBytes": 26199, "etag": "\"25e4c01eef0bdc3f9f38f53e4c83b7e70d0dda3419f02807c9207e1ef5e386c3\"" },
+    { "path": "screens/daftar-detail-pelatihan/DaftarDetailPelatihan.html", "mimeType": "text/html", "sizeBytes": 32747, "etag": "\"bd47651a177deedd5ebf87ca36d77ccdc3a76e360811e914804cef235d3b8045\"" },
+    { "path": "screens/dashboard-admin/DashboardAdmin.html", "mimeType": "text/html", "sizeBytes": 36011, "etag": "\"af865ca17bef58cef44e1b6c2f284495d407a449686eed9462a5aa57fe7be037\"" },
+    { "path": "images/director_portrait.jpg", "mimeType": "image/jpeg", "sizeBytes": 660975, "width": 896, "height": 1200, "etag": "\"3c45a9a885037befd132cf2e6cafe690e1cc6b897e59b6d49e0e054ac41bbfce\"" },
+    { "path": "images/hero_nursing_campus.jpg", "mimeType": "image/jpeg", "sizeBytes": 753022, "width": 1376, "height": 768, "etag": "\"a589898ba550c893ad5a69386649344f285eb78b194a4e59ee5ec122e8430ae9\"" },
+    { "path": "images/lab_simulation.jpg", "mimeType": "image/jpeg", "sizeBytes": 783806, "width": 1376, "height": 768, "etag": "\"5afd6f5282fa10874532f10e6b83934ef3cbf8be4eed30bf8b1912f37de0e55a\"" },
+    { "path": "images/news_capping_day.jpg", "mimeType": "image/jpeg", "sizeBytes": 766157, "width": 1376, "height": 768, "etag": "\"a2c3240739b1c3eaaac1e1312fe963730bc2582fa5af5d9ed5ccb7d76c5e0b4c\"" },
+    { "path": "images/news_community_health.jpg", "mimeType": "image/jpeg", "sizeBytes": 926567, "width": 1376, "height": 768, "etag": "\"f4cb6d6aedadc39636a8c2662efc9988f72715b7f0315f9a0fc0667aa6fc30c7\"" }
+  ],
+  "components": {
+    "badge.html": ["badge-status-open", "badge-status-closed", "badge-status-done", "badge-numeric"],
+    "button.html": ["button-primary", "button-secondary", "button-primary-disabled", "button-icon", "button-with-icon"],
+    "card.html": ["card-elevated", "card-action", "card-interactive"],
+    "typography.html": ["typography-display", "typography-headline", "typography-body", "typography-label"]
+  },
+  "conversation": {
+    "id": "3374634206130697570",
+    "title": "Akademi Keperawatan Web Portal",
+    "messageCount": 6,
+    "turns": [
+      {
+        "createTime": "2026-12-22T03:38:28.381758Z",
+        "summary": "Initial portal brief: bright clean medical palette, responsive 360px/1366px, 7 core homepage sections.",
+        "generatedFiles": [
+          "DESIGN.md",
+          "components/button.html",
+          "components/card.html",
+          "components/badge.html",
+          "components/typography.html",
+          "screens/beranda-portal/BerandaPortal.html"
+        ]
+      },
+      {
+        "createTime": "2026-12-22T03:45:58.177355Z",
+        "summary": "Homepage polish: standard Indonesian copy, non-stacking header nav, sharper card contrast, distinct training status badges & remaining quota.",
+        "generatedFiles": [
+          "screens/beranda-portal/BerandaPortal.html"
+        ]
+      },
+      {
+        "createTime": "2026-12-22T03:49:55.667348Z",
+        "summary": "Spacing/overflow polish across 360px/1366px plus 3 new screens: Daftar & Detail Berita, Daftar & Detail Pelatihan & Sertifikasi, Dashboard Admin.",
+        "generatedFiles": [
+          "screens/beranda-portal/BerandaPortal.html",
+          "screens/daftar-detail-berita/DaftarDetailBerita.html",
+          "screens/daftar-detail-pelatihan/DaftarDetailPelatihan.html",
+          "screens/dashboard-admin/DashboardAdmin.html"
+        ]
+      }
+    ]
+  }
+}

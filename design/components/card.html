@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Akademi Keperawatan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-section-sm">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Card</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Kartu modular untuk menampilkan program studi, fasilitas laboratorium, jadwal pelatihan, serta berita dan pengumuman kampus.
+    </p>
+  </header>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">elevated</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu standar di atas permukaan putih dengan batas halus untuk informasi program studi atau berita dengan foto.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col h-full"
+      >
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">D-III Keperawatan</h3>
+            <p class="font-body text-body-md text-secondary" data-design-text-token="body-md">Akreditasi Unggul LAM-PTKes</p>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Program vokasi 3 tahun dengan fokus praktik klinik di rumah sakit mitra nasional.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">action</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu dengan baris tindakan di bagian bawah untuk pendaftaran pelatihan atau membaca pengumuman lengkap.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pelatihan BTCLS Batch IV</h3>
+            <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">18 - 22 Januari 2027</p>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sertifikasi kegawatdaruratan kardiovaskular dan trauma bagi perawat dan mahasiswa tingkat akhir.</p>
+          </div>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">24 / 30 Kuota</span>
+          <button type="button" class="font-label text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lihat Detail</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">interactive</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu yang seluruh areanya dapat diklik untuk membuka berita atau detail fasilitas.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#berita-detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Jadwal Uji Kompetensi Nasional</h3>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pengumuman • 14 Des 2026</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Informasi pembekalan dan verifikasi data peserta UKOM periode awal tahun 2027.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

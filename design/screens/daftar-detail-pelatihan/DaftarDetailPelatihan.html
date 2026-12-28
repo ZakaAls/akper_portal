@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar &amp; Detail Pelatihan &amp; Sertifikasi — Akademi Keperawatan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header Navigasi -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda-portal/BerandaPortal.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v16M4 12h16" />
+              <circle cx="12" cy="12" r="9" stroke-opacity="0.35" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Akademi Keperawatan</span>
+            <span class="font-label text-label-sm text-primary tracking-wider uppercase" data-design-text-token="label-sm">Nusantara</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center justify-end gap-gutter-xl">
+          <nav aria-label="Navigasi Utama" class="flex items-center gap-gutter-lg">
+            <a href="../beranda-portal/BerandaPortal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Beranda</a>
+            <a href="../beranda-portal/BerandaPortal.html#sambutan" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Profil</a>
+            <a href="../beranda-portal/BerandaPortal.html#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Program Studi</a>
+            <a href="../beranda-portal/BerandaPortal.html#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Fasilitas</a>
+            <a href="DaftarDetailPelatihan.html" class="font-label text-label-lg text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Pelatihan</a>
+            <a href="../daftar-detail-berita/DaftarDetailBerita.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Berita</a>
+          </nav>
+
+          <a
+            href="../dashboard-admin/DashboardAdmin.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk Portal</span>
+          </a>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-gutter-sm">
+          <a
+            href="../dashboard-admin/DashboardAdmin.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change hover:bg-on-primary-container"
+          >
+            <span data-design-text-token="label-sm">Portal</span>
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+            aria-label="Buka menu navigasi"
+            class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Navigasi Mobile" hidden class="lg:hidden bg-surface-container-low border-t border-outline-variant px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../beranda-portal/BerandaPortal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Beranda</a>
+          <a href="DaftarDetailPelatihan.html" class="font-label text-label-lg text-primary py-gutter-xs">Pelatihan &amp; Sertifikasi</a>
+          <a href="../daftar-detail-berita/DaftarDetailBerita.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Berita &amp; Pengumuman</a>
+          <a href="../dashboard-admin/DashboardAdmin.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Dashboard Admin</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 bg-surface-container-low">
+      <!-- Tajuk & Filter -->
+      <section class="bg-surface border-b border-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+            <a href="../beranda-portal/BerandaPortal.html" class="hover:text-primary">Beranda</a>
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
+            <span class="text-on-surface">Pelatihan &amp; Sertifikasi</span>
+          </nav>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Daftar &amp; Detail Pelatihan &amp; Sertifikasi</h1>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Pilih program pelatihan klinis atau sertifikasi profesi, periksa instruktur, lokasi, jadwal pelaksanaan, serta sisa kuota peserta.
+            </p>
+          </div>
+
+          <!-- Filter Jenis & Status -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low border border-outline-variant p-gutter-xs rounded" role="group" aria-label="Filter jenis program">
+              <button type="button" data-type="semua" class="type-filter-btn bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Semua Jenis</button>
+              <button type="button" data-type="pelatihan" class="type-filter-btn text-on-surface-variant hover:text-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Pelatihan</button>
+              <button type="button" data-type="sertifikasi" class="type-filter-btn text-on-surface-variant hover:text-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Sertifikasi</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low border border-outline-variant p-gutter-xs rounded" role="group" aria-label="Filter status pendaftaran">
+              <button type="button" data-status="semua" class="status-filter-btn bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Semua Status</button>
+              <button type="button" data-status="buka" class="status-filter-btn text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Buka</button>
+              <button type="button" data-status="tutup" class="status-filter-btn text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Tutup</button>
+              <button type="button" data-status="selesai" class="status-filter-btn text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Selesai</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daftar & Detail Pelatihan -->
+      <section class="py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Kolom Kiri: Daftar Program -->
+          <div class="lg:col-span-5 min-w-0 flex flex-col gap-gutter-md">
+            <!-- Item 1 -->
+            <button
+              type="button"
+              data-id="tr-1"
+              data-type="pelatihan"
+              data-status="buka"
+              class="training-item-btn text-left bg-surface border-2 border-primary shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="font-label text-label-sm text-secondary uppercase">Pelatihan</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                  <span>Buka</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Pelatihan Bantuan Hidup Dasar &amp; Trauma (BTCLS)</h2>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant w-full">
+                <span class="font-mono text-mono-sm text-on-surface-variant">18 - 22 Jan 2027</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">Sisa 6 dari 30 kuota</span>
+              </div>
+            </button>
+
+            <!-- Item 2 -->
+            <button
+              type="button"
+              data-id="tr-2"
+              data-type="sertifikasi"
+              data-status="buka"
+              class="training-item-btn text-left bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="font-label text-label-sm text-secondary uppercase">Sertifikasi</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                  <span>Buka</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Sertifikasi Perawatan Luka Modern (CWCCA)</h2>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant w-full">
+                <span class="font-mono text-mono-sm text-on-surface-variant">04 - 07 Feb 2027</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">Sisa 6 dari 20 kuota</span>
+              </div>
+            </button>
+
+            <!-- Item 3 -->
+            <button
+              type="button"
+              data-id="tr-3"
+              data-type="pelatihan"
+              data-status="tutup"
+              class="training-item-btn text-left bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="font-label text-label-sm text-secondary uppercase">Pelatihan</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+                  <span>Tutup</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Pelatihan Keperawatan ICU Dasar &amp; Ventilator</h2>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant w-full">
+                <span class="font-mono text-mono-sm text-on-surface-variant">12 - 16 Jan 2027</span>
+                <span class="font-label text-label-sm text-error tabular-nums">Sisa 0 dari 30 kuota</span>
+              </div>
+            </button>
+
+            <!-- Item 4 -->
+            <button
+              type="button"
+              data-id="tr-4"
+              data-type="sertifikasi"
+              data-status="selesai"
+              class="training-item-btn text-left bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="font-label text-label-sm text-secondary uppercase">Sertifikasi</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">task_alt</span>
+                  <span>Selesai</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Lokakarya &amp; Sertifikasi PPI Rumah Sakit</h2>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant w-full">
+                <span class="font-mono text-mono-sm text-on-surface-variant">08 - 10 Des 2026</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">25 dari 25 peserta selesai</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Kolom Kanan: Detail Pelatihan & Sertifikasi -->
+          <article class="lg:col-span-7 min-w-0 bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="tr-detail-type" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Pelatihan Terakreditasi</span>
+              <span id="tr-detail-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                <span>Buka</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 id="tr-detail-title" class="font-headline text-headline-md lg:text-headline-lg text-on-surface text-balance">
+                Pelatihan Bantuan Hidup Dasar &amp; Trauma (BTCLS)
+              </h2>
+              <p id="tr-detail-desc" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Pelatihan kompetensi kegawatdaruratan trauma dan kardiovaskular terakreditasi Kementerian Kesehatan RI dengan metode kuliah interaktif dan simulasi kasus klinis di laboratorium.
+              </p>
+            </div>
+
+            <!-- Grid Metadata: Instruktur, Lokasi, Tanggal, Kuota -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md bg-surface-container-low border border-outline-variant rounded-md p-gutter-md">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">person</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Instruktur Utama</span>
+                  <span id="tr-detail-instructor" class="font-title text-title-md text-on-surface">Ns. Hendra Wijaya, M.Kep., Sp.KMB</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Lokasi Pelaksanaan</span>
+                  <span id="tr-detail-location" class="font-title text-title-md text-on-surface">Laboratorium IGD &amp; Auditorium Lt. 2</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">calendar_month</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Tanggal Pelaksanaan</span>
+                  <span id="tr-detail-date" class="font-mono text-mono-sm text-on-surface">18 - 22 Januari 2027 (08.00 - 16.00 WIB)</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">group</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant">Informasi Kuota</span>
+                  <span id="tr-detail-quota" class="font-title text-title-md text-primary tabular-nums">Sisa 6 dari 30 kuota</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Materi & Persyaratan -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface">Materi Pokok &amp; Kompetensi</h3>
+              <ul id="tr-detail-syllabus" class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Penilaian awal pasien gawat darurat (Initial Assessment) dan manajemen jalan napas.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Resusitasi jantung paru (RJP) berkualitas tinggi dan penggunaan AED.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>Stabilisasi trauma muskuloskeletal, perdarahan, dan evakuasi medis.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface-variant">Sertifikat Resmi</span>
+                <span class="font-body text-body-md text-on-surface">SKP Kemenkes RI &amp; PPNI</span>
+              </div>
+              <button
+                id="tr-detail-cta"
+                type="button"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded transition-colors duration-state-change hover:bg-on-primary-container"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+                <span>Daftar Pelatihan Sekarang</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-on-surface text-surface pt-section-sm pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-lg text-surface">Akademi Keperawatan Nusantara</span>
+            <span class="font-body text-body-md text-surface-container-high">Jl. Kesehatan Raya No. 88, Kec. Kemayoran, Jakarta Pusat 10610</span>
+          </div>
+          <div class="flex items-center gap-gutter-lg font-body text-body-md text-surface-container-high">
+            <span>(021) 4289-7710</span>
+            <span>admisi@akpernusantara.ac.id</span>
+          </div>
+        </div>
+        <div class="pt-gutter-md border-t border-on-surface-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-surface-container-high">
+          <span class="font-body text-body-md">© 2026 Akademi Keperawatan Nusantara. Seluruh hak cipta dilindungi.</span>
+          <span class="font-mono text-mono-sm">Terakreditasi Unggul LAM-PTKes</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var menuPanel = document.getElementById('mobile-nav-panel');
+      if (menuBtn && menuPanel) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = menuPanel.hasAttribute('hidden');
+          if (isHidden) {
+            menuPanel.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            menuPanel.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var programs = {
+        'tr-1': {
+          typeLabel: 'Pelatihan Terakreditasi',
+          status: 'buka',
+          statusLabel: 'Buka',
+          title: 'Pelatihan Bantuan Hidup Dasar & Trauma (BTCLS)',
+          desc: 'Pelatihan kompetensi kegawatdaruratan trauma dan kardiovaskular terakreditasi Kementerian Kesehatan RI dengan metode kuliah interaktif dan simulasi kasus klinis di laboratorium.',
+          instructor: 'Ns. Hendra Wijaya, M.Kep., Sp.KMB',
+          location: 'Laboratorium IGD & Auditorium Lt. 2',
+          date: '18 - 22 Januari 2027 (08.00 - 16.00 WIB)',
+          quota: 'Sisa 6 dari 30 kuota',
+          ctaLabel: 'Daftar Pelatihan Sekarang'
+        },
+        'tr-2': {
+          typeLabel: 'Sertifikasi Profesi',
+          status: 'buka',
+          statusLabel: 'Buka',
+          title: 'Sertifikasi Perawatan Luka Modern (CWCCA)',
+          desc: 'Program sertifikasi manajemen luka kronis, ulkus diabetikum, luka tekan, serta pemilihan balutan modern berbasis bukti klinis terbaru.',
+          instructor: 'Dr. Ns. Siti Aminah, M.Kep., WOC(ET)N',
+          location: 'Laboratorium Medikal Bedah Ruang 204',
+          date: '04 - 07 Februari 2027 (08.30 - 15.30 WIB)',
+          quota: 'Sisa 6 dari 20 kuota',
+          ctaLabel: 'Daftar Sertifikasi Sekarang'
+        },
+        'tr-3': {
+          typeLabel: 'Pelatihan Terakreditasi',
+          status: 'tutup',
+          statusLabel: 'Tutup',
+          title: 'Pelatihan Keperawatan ICU Dasar & Ventilator',
+          desc: 'Pemantauan hemodinamik intensif, interpretasi EKG lanjutan, serta tata laksana asuhan keperawatan pasien dengan ventilator mekanik.',
+          instructor: 'Ns. Agus Prasetyo, M.Kep., Sp.KMB',
+          location: 'Laboratorium Simulasi ICU Terpadu',
+          date: '12 - 16 Januari 2027 (08.00 - 16.00 WIB)',
+          quota: 'Sisa 0 dari 30 kuota (Penuh)',
+          ctaLabel: 'Pendaftaran Ditutup'
+        },
+        'tr-4': {
+          typeLabel: 'Sertifikasi Profesi',
+          status: 'selesai',
+          statusLabel: 'Selesai',
+          title: 'Lokakarya & Sertifikasi PPI Rumah Sakit',
+          desc: 'Penerapan pencegahan dan pengendalian infeksi serta sasaran keselamatan pasien di unit rawat inap dan rawat jalan.',
+          instructor: 'Ns. Dewi Lestari, M.Kep.',
+          location: 'Auditorium Utama Kampus Nusantara',
+          date: '08 - 10 Desember 2026 (08.00 - 15.00 WIB)',
+          quota: '25 dari 25 peserta selesai',
+          ctaLabel: 'Lihat Arsip Sertifikat'
+        }
+      };
+
+      var activeType = 'semua';
+      var activeStatus = 'semua';
+      var typeBtns = document.querySelectorAll('.type-filter-btn');
+      var statusBtns = document.querySelectorAll('.status-filter-btn');
+      var itemBtns = document.querySelectorAll('.training-item-btn');
+
+      function applyFilters() {
+        itemBtns.forEach(function (item) {
+          var t = item.getAttribute('data-type');
+          var s = item.getAttribute('data-status');
+          var matchType = activeType === 'semua' || t === activeType;
+          var matchStatus = activeStatus === 'semua' || s === activeStatus;
+          if (matchType && matchStatus) {
+            item.removeAttribute('hidden');
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      typeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeType = btn.getAttribute('data-type');
+          typeBtns.forEach(function (b) {
+            b.classList.remove('bg-secondary', 'text-on-secondary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-secondary', 'text-on-secondary');
+          btn.classList.remove('text-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatus = btn.getAttribute('data-status');
+          statusBtns.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      itemBtns.forEach(function (item) {
+        item.addEventListener('click', function () {
+          var data = programs[item.getAttribute('data-id')];
+          if (!data) return;
+
+          itemBtns.forEach(function (el) {
+            el.classList.remove('border-2', 'border-primary');
+            el.classList.add('border', 'border-outline-variant');
+          });
+          item.classList.remove('border', 'border-outline-variant');
+          item.classList.add('border-2', 'border-primary');
+
+          document.getElementById('tr-detail-type').textContent = data.typeLabel;
+          document.getElementById('tr-detail-title').textContent = data.title;
+          document.getElementById('tr-detail-desc').textContent = data.desc;
+          document.getElementById('tr-detail-instructor').textContent = data.instructor;
+          document.getElementById('tr-detail-location').textContent = data.location;
+          document.getElementById('tr-detail-date').textContent = data.date;
+          document.getElementById('tr-detail-quota').textContent = data.quota;
+
+          var badge = document.getElementById('tr-detail-badge');
+          var cta = document.getElementById('tr-detail-cta');
+          if (data.status === 'buka') {
+            badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm';
+            badge.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span><span>Buka</span>';
+            cta.disabled = false;
+            cta.className = 'inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded transition-colors duration-state-change hover:bg-on-primary-container';
+          } else if (data.status === 'tutup') {
+            badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm';
+            badge.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span><span>Tutup</span>';
+            cta.disabled = true;
+            cta.className = 'inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high text-on-surface-variant font-label text-label-lg px-gutter-xl py-gutter-md rounded cursor-not-allowed';
+          } else {
+            badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-sm';
+            badge.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">task_alt</span><span>Selesai</span>';
+            cta.disabled = false;
+            cta.className = 'inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-xl py-gutter-md rounded transition-colors duration-state-change';
+          }
+          cta.querySelector('span:last-child').textContent = data.ctaLabel;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

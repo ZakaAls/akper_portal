@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar &amp; Detail Berita — Akademi Keperawatan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header Navigasi (Konsisten dengan Portal) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda-portal/BerandaPortal.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v16M4 12h16" />
+              <circle cx="12" cy="12" r="9" stroke-opacity="0.35" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Akademi Keperawatan</span>
+            <span class="font-label text-label-sm text-primary tracking-wider uppercase" data-design-text-token="label-sm">Nusantara</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center justify-end gap-gutter-xl">
+          <nav aria-label="Navigasi Utama" class="flex items-center gap-gutter-lg">
+            <a href="../beranda-portal/BerandaPortal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Beranda</a>
+            <a href="../beranda-portal/BerandaPortal.html#sambutan" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Profil</a>
+            <a href="../beranda-portal/BerandaPortal.html#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Program Studi</a>
+            <a href="../beranda-portal/BerandaPortal.html#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Fasilitas</a>
+            <a href="../daftar-detail-pelatihan/DaftarDetailPelatihan.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Pelatihan</a>
+            <a href="DaftarDetailBerita.html" class="font-label text-label-lg text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">Berita</a>
+          </nav>
+
+          <a
+            href="../dashboard-admin/DashboardAdmin.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk Portal</span>
+          </a>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-gutter-sm">
+          <a
+            href="../dashboard-admin/DashboardAdmin.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change hover:bg-on-primary-container"
+          >
+            <span data-design-text-token="label-sm">Portal</span>
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+            aria-label="Buka menu navigasi"
+            class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Navigasi Mobile" hidden class="lg:hidden bg-surface-container-low border-t border-outline-variant px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../beranda-portal/BerandaPortal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Beranda</a>
+          <a href="../daftar-detail-pelatihan/DaftarDetailPelatihan.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Pelatihan &amp; Sertifikasi</a>
+          <a href="DaftarDetailBerita.html" class="font-label text-label-lg text-primary py-gutter-xs">Berita &amp; Pengumuman</a>
+          <a href="../dashboard-admin/DashboardAdmin.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs">Dashboard Admin</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 bg-surface-container-low">
+      <!-- Tajuk Halaman & Filter Kategori -->
+      <section class="bg-surface border-b border-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+            <a href="../beranda-portal/BerandaPortal.html" class="hover:text-primary">Beranda</a>
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
+            <span class="text-on-surface">Berita &amp; Pengumuman Resmi</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Berita &amp; Pengumuman Resmi</h1>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Telusuri kabar kegiatan akademik, pengabdian masyarakat, serta edaran resmi kampus berdasarkan kategori.
+              </p>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low border border-outline-variant p-gutter-xs rounded" role="tablist" aria-label="Filter kategori berita">
+              <button type="button" data-category="semua" class="news-filter-btn bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Semua</button>
+              <button type="button" data-category="berita" class="news-filter-btn text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Berita Kampus</button>
+              <button type="button" data-category="pengabdian" class="news-filter-btn text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Pengabdian</button>
+              <button type="button" data-category="pengumuman" class="news-filter-btn text-on-surface-variant hover:text-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm transition-colors duration-state-change">Pengumuman</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tata Letak Daftar & Detail Artikel -->
+      <section class="py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Kolom Kiri: Daftar Berita & Pengumuman -->
+          <div class="lg:col-span-5 min-w-0 flex flex-col gap-gutter-md" id="news-list">
+            <!-- Item 1 -->
+            <button
+              type="button"
+              data-id="art-1"
+              data-category="berita"
+              class="news-item-btn text-left bg-surface border-2 border-primary shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berita Kampus</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">18 Des 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Pelantikan &amp; Capping Day 142 Mahasiswa Angkatan XXIV</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Mahasiswa tingkat pertama resmi mengucapkan janji profesi sebelum memasuki tahap praktik klinik di rumah sakit mitra.
+              </p>
+            </button>
+
+            <!-- Item 2 -->
+            <button
+              type="button"
+              data-id="art-2"
+              data-category="pengabdian"
+              class="news-item-btn text-left bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Pengabdian</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">11 Des 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Pemeriksaan Kesehatan &amp; Edukasi Hipertensi di Wilayah Binaan</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Dosen dan himpunan mahasiswa melayani lebih dari 280 warga dalam skrining tekanan darah dan konseling gizi keluarga.
+              </p>
+            </button>
+
+            <!-- Item 3 -->
+            <button
+              type="button"
+              data-id="art-3"
+              data-category="pengumuman"
+              class="news-item-btn text-left bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Pengumuman</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">05 Des 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Jadwal PMB Gelombang I Tahun Akademik 2027/2028</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Pendaftaran jalur prestasi dan reguler dibuka mulai 02 Januari 2027 dengan beasiswa penuh bagi peringkat terbaik.
+              </p>
+            </button>
+
+            <!-- Item 4 -->
+            <button
+              type="button"
+              data-id="art-4"
+              data-category="pengumuman"
+              class="news-item-btn text-left bg-surface border border-outline-variant shadow-sm rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm w-full">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Pengumuman</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">28 Nov 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Pembekalan Uji Kompetensi Nasional Periode Awal 2027</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Seluruh peserta tingkat akhir wajib melakukan verifikasi data PDDikti sebelum 15 Januari 2027 di bagian akademik.
+              </p>
+            </button>
+          </div>
+
+          <!-- Kolom Kanan: Detail Artikel Penuh -->
+          <article id="article-detail" class="lg:col-span-7 min-w-0 bg-surface border border-outline-variant shadow-sm rounded-md overflow-hidden">
+            <img
+              id="detail-image"
+              src="../../images/news_capping_day.jpg"
+              alt="Upacara Capping Day mahasiswa Akademi Keperawatan Nusantara"
+              class="w-full aspect-video object-cover border-b border-outline-variant"
+            >
+            <div class="p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span id="detail-category" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berita Kampus</span>
+                <div class="flex items-center gap-gutter-md text-on-surface-variant">
+                  <span id="detail-date" class="font-mono text-mono-sm">18 Desember 2026</span>
+                  <span id="detail-author" class="font-label text-label-sm">Humas Akademik</span>
+                </div>
+              </div>
+
+              <h2 id="detail-title" class="font-headline text-headline-md lg:text-headline-lg text-on-surface text-balance">
+                Pelantikan &amp; Capping Day 142 Mahasiswa Angkatan XXIV
+              </h2>
+
+              <p id="detail-summary" class="font-body text-body-lg text-on-surface bg-surface-container-low border border-outline-variant rounded p-gutter-md text-pretty">
+                Mahasiswa tingkat pertama resmi mengucapkan janji profesi sebelum memasuki tahap praktik klinik di rumah sakit mitra.
+              </p>
+
+              <div id="detail-body" class="flex flex-col gap-gutter-md font-body text-body-md text-on-surface-variant text-pretty">
+                <p>
+                  Sebanyak 142 mahasiswa tingkat pertama Program Studi D-III Keperawatan dan Sarjana Terapan Keperawatan mengikuti upacara Pelantikan dan Pemasangan Kap Profesi (Capping Day) Angkatan XXIV di Auditorium Utama Akademi Keperawatan Nusantara.
+                </p>
+                <p>
+                  Direktur Akademi Keperawatan Nusantara, Dr. Ns. Ratna Kusumawati, M.Kep., dalam sambutannya menekankan bahwa pemasangan kap profesi merupakan simbol kesiapan mental, kedisiplinan klinis, serta tanggung jawab etik dalam mendampingi pasien di fasilitas pelayanan kesehatan.
+                </p>
+                <p>
+                  Setelah pelantikan ini, seluruh mahasiswa akan mulai menjalani rotasi praktik klinik dasar di 14 rumah sakit mitra pendidikan mulai pertengahan Januari 2027 di bawah bimbingan instruktur klinik tersertifikasi.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-on-surface text-surface pt-section-sm pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-lg text-surface">Akademi Keperawatan Nusantara</span>
+            <span class="font-body text-body-md text-surface-container-high">Jl. Kesehatan Raya No. 88, Kec. Kemayoran, Jakarta Pusat 10610</span>
+          </div>
+          <div class="flex items-center gap-gutter-lg font-body text-body-md text-surface-container-high">
+            <span>(021) 4289-7710</span>
+            <span>admisi@akpernusantara.ac.id</span>
+          </div>
+        </div>
+        <div class="pt-gutter-md border-t border-on-surface-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-surface-container-high">
+          <span class="font-body text-body-md">© 2026 Akademi Keperawatan Nusantara. Seluruh hak cipta dilindungi.</span>
+          <span class="font-mono text-mono-sm">Terakreditasi Unggul LAM-PTKes</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var menuPanel = document.getElementById('mobile-nav-panel');
+      if (menuBtn && menuPanel) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = menuPanel.hasAttribute('hidden');
+          if (isHidden) {
+            menuPanel.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            menuPanel.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var articles = {
+        'art-1': {
+          category: 'Berita Kampus',
+          date: '18 Desember 2026',
+          author: 'Humas Akademik',
+          image: '../../images/news_capping_day.jpg',
+          title: 'Pelantikan & Capping Day 142 Mahasiswa Angkatan XXIV',
+          summary: 'Mahasiswa tingkat pertama resmi mengucapkan janji profesi sebelum memasuki tahap praktik klinik di rumah sakit mitra.',
+          paragraphs: [
+            'Sebanyak 142 mahasiswa tingkat pertama Program Studi D-III Keperawatan dan Sarjana Terapan Keperawatan mengikuti upacara Pelantikan dan Pemasangan Kap Profesi (Capping Day) Angkatan XXIV di Auditorium Utama Akademi Keperawatan Nusantara.',
+            'Direktur Akademi Keperawatan Nusantara, Dr. Ns. Ratna Kusumawati, M.Kep., dalam sambutannya menekankan bahwa pemasangan kap profesi merupakan simbol kesiapan mental, kedisiplinan klinis, serta tanggung jawab etik dalam mendampingi pasien.',
+            'Setelah pelantikan ini, seluruh mahasiswa akan mulai menjalani rotasi praktik klinik dasar di 14 rumah sakit mitra pendidikan mulai pertengahan Januari 2027 di bawah bimbingan instruktur klinik tersertifikasi.'
+          ]
+        },
+        'art-2': {
+          category: 'Pengabdian',
+          date: '11 Desember 2026',
+          author: 'LPPM Nusantara',
+          image: '../../images/news_community_health.jpg',
+          title: 'Pemeriksaan Kesehatan & Edukasi Hipertensi di Wilayah Binaan',
+          summary: 'Dosen dan himpunan mahasiswa melayani lebih dari 280 warga dalam skrining tekanan darah dan konseling gizi keluarga.',
+          paragraphs: [
+            'Tim pengabdian masyarakat Akademi Keperawatan Nusantara bersama Puskesmas Kecamatan Kemayoran menyelenggarakan pemeriksaan kesehatan gratis bagi warga lanjut usia dan keluarga prasejahtera.',
+            'Kegiatan mencakup pemeriksaan tekanan darah, kadar gula darah sewaktu, indeks massa tubuh, serta penyuluhan pola makan rendah garam untuk pencegahan hipertensi berkelanjutan.',
+            'Sebanyak 284 warga tercatat mengikuti pemeriksaan, dan 38 warga dengan risiko hipertensi diberikan rujukan pemantauan lanjutan ke puskesmas terdekat.'
+          ]
+        },
+        'art-3': {
+          category: 'Pengumuman',
+          date: '05 Desember 2026',
+          author: 'Panitia PMB',
+          image: '../../images/hero_nursing_campus.jpg',
+          title: 'Jadwal PMB Gelombang I Tahun Akademik 2027/2028',
+          summary: 'Pendaftaran jalur prestasi dan reguler dibuka mulai 02 Januari 2027 dengan beasiswa penuh bagi peringkat terbaik.',
+          paragraphs: [
+            'Penerimaan Mahasiswa Baru (PMB) Gelombang I Akademi Keperawatan Nusantara dibuka secara daring mulai 02 Januari hingga 28 Februari 2027 untuk program D-III Keperawatan, Sarjana Terapan, dan Profesi Ners.',
+            'Calon pendaftar jalur prestasi akademik dapat melampirkan rapor semester 1-5 serta sertifikat prestasi tingkat kota/provinsi untuk memperoleh potongan biaya pendidikan hingga 100%.',
+            'Informasi teknis seleksi kesehatan dan wawancara dapat diakses melalui Portal Akademik atau menghubungi layanan admisi resmi kampus.'
+          ]
+        },
+        'art-4': {
+          category: 'Pengumuman',
+          date: '28 November 2026',
+          author: 'Bagian Akademik',
+          image: '../../images/lab_simulation.jpg',
+          title: 'Pembekalan Uji Kompetensi Nasional Periode Awal 2027',
+          summary: 'Seluruh peserta tingkat akhir wajib melakukan verifikasi data PDDikti sebelum 15 Januari 2027 di bagian akademik.',
+          paragraphs: [
+            'Menjelang pelaksanaan Uji Kompetensi Nasional (UKOM) periode awal tahun 2027, bagian akademik menyelenggarakan program bimbingan intensif dan simulasi CBT berbasis kasus klinis.',
+            'Mahasiswa tingkat akhir diwajibkan memeriksa kesesuaian NIK, nama lengkap, dan nomor induk mahasiswa pada portal PDDikti paling lambat 15 Januari 2027.',
+            'Jadwal kelompok bimbingan laboratorium OSCE akan diumumkan melalui akun masing-masing pada Portal Akademik.'
+          ]
+        }
+      };
+
+      var filterBtns = document.querySelectorAll('.news-filter-btn');
+      var itemBtns = document.querySelectorAll('.news-item-btn');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-category');
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+
+          itemBtns.forEach(function (item) {
+            if (cat === 'semua' || item.getAttribute('data-category') === cat) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      itemBtns.forEach(function (item) {
+        item.addEventListener('click', function () {
+          var id = item.getAttribute('data-id');
+          var data = articles[id];
+          if (!data) return;
+
+          itemBtns.forEach(function (el) {
+            el.classList.remove('border-2', 'border-primary');
+            el.classList.add('border', 'border-outline-variant');
+          });
+          item.classList.remove('border', 'border-outline-variant');
+          item.classList.add('border-2', 'border-primary');
+
+          document.getElementById('detail-image').src = data.image;
+          document.getElementById('detail-category').textContent = data.category;
+          document.getElementById('detail-date').textContent = data.date;
+          document.getElementById('detail-author').textContent = data.author;
+          document.getElementById('detail-title').textContent = data.title;
+          document.getElementById('detail-summary').textContent = data.summary;
+
+          var bodyEl = document.getElementById('detail-body');
+          bodyEl.innerHTML = '';
+          data.paragraphs.forEach(function (text) {
+            var p = document.createElement('p');
+            p.textContent = text;
+            bodyEl.appendChild(p);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
