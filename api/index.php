@@ -7,26 +7,26 @@ define('LARAVEL_START', microtime(true));
 
 $tmpStorage = '/tmp/storage';
 foreach ([
-    $tmpStorage . '/framework/views',
-    $tmpStorage . '/framework/cache/data',
-    $tmpStorage . '/framework/sessions',
-    $tmpStorage . '/logs',
+    $tmpStorage.'/framework/views',
+    $tmpStorage.'/framework/cache/data',
+    $tmpStorage.'/framework/sessions',
+    $tmpStorage.'/logs',
 ] as $dir) {
-    if (!is_dir($dir)) {
+    if (! is_dir($dir)) {
         mkdir($dir, 0777, true);
     }
 }
 
-$_ENV['VIEW_COMPILED_PATH'] = $_SERVER['VIEW_COMPILED_PATH'] = $tmpStorage . '/framework/views';
+$_ENV['VIEW_COMPILED_PATH'] = $_SERVER['VIEW_COMPILED_PATH'] = $tmpStorage.'/framework/views';
 
-if (file_exists($maintenance = __DIR__ . '/../storage/framework/maintenance.php')) {
+if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;
 }
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__.'/../vendor/autoload.php';
 
 /** @var Application $app */
-$app = require_once __DIR__ . '/../bootstrap/app.php';
+$app = require_once __DIR__.'/../bootstrap/app.php';
 $app->useStoragePath($tmpStorage);
 
 $app->handleRequest(Request::capture());
