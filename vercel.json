@@ -6,13 +6,14 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.7.4"
+      "runtime": "vercel-php@0.9.0"
     }
   },
   "routes": [
     { "src": "/build/(.*)", "dest": "/build/$1" },
     { "src": "/images/(.*)", "dest": "/images/$1" },
     { "src": "/favicon.ico", "dest": "/favicon.ico" },
+    { "src": "/favicon.png", "dest": "/favicon.png" },
     { "src": "/robots.txt", "dest": "/robots.txt" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ]
