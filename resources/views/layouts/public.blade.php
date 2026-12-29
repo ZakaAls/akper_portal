@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Beranda — Akademi Keperawatan Nusantara')</title>
 
+    @php
+        $aknHost = (string) ($_SERVER['HTTP_X_FORWARDED_HOST'] ?? '') . ' ' . (string) ($_SERVER['HTTP_HOST'] ?? '') . ' ' . request()->getHost();
+    @endphp
+    @if (str_contains($aknHost, 'vercel.app'))
+        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @endif
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -710,7 +717,7 @@
                 <div class="akn-footer-title">Profil</div>
                 <div class="akn-footer-links">
                     <a href="{{ route('profil') }}">Profil Institusi</a>
-                    <a href="{{ route('home') }}#sambutan">Sambutan &amp; Visi Misi</a>
+                    <a href="{{ route('home') }}#sambutan">Sambutan & Visi Misi</a>
                     <a href="{{ route('home') }}#prodi">Program Studi</a>
                     <a href="{{ route('home') }}#fasilitas">Laboratorium</a>
                     <a href="{{ route('home') }}#berita">Berita Kampus</a>
@@ -738,8 +745,8 @@
 
         <div class="akn-footer-bottom">
             <div class="akn-container akn-footer-bottom-inner">
-                <span>&copy; {{ date('Y') }} Akademi Keperawatan Nusantara</span>
-                <span>Portal Informasi &amp; Sertifikasi Keperawatan</span>
+                <span>© {{ date('Y') }} Akademi Keperawatan Nusantara</span>
+                <span>Portal Informasi & Sertifikasi Keperawatan</span>
             </div>
         </div>
     </footer>
